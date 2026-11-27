@@ -1,0 +1,403 @@
+/* Second illustrated review: shared visual and interaction corrections. */
+.hero.dark .hero-meta p{color:#d9d9d9}
+.site-loader{display:none;position:fixed;inset:0;background:#0b0a0a;color:#fff;z-index:10000;align-items:center;justify-content:center;transform:translateY(0);transition:transform .85s cubic-bezier(.76,0,.24,1)}
+.site-loading .site-loader,.site-revealing .site-loader{display:flex}.site-revealing .site-loader{transform:translateY(-101%)}.site-loading{overflow:hidden}.site-loading body>main,.site-loading body>footer{opacity:0}.site-revealing body>main,.site-revealing body>footer{animation:page-arrive .9s ease both}.site-loading .header{visibility:hidden}
+.loader-center{display:flex;align-items:center;flex-direction:column;width:64%;max-width:1200px;transform:translateY(-5%)}.loader-center>img{width:64px;height:64px;animation:loader-spin 4s linear infinite}.loader-center>span{font-family:Inter,sans-serif;font-size:64px;font-weight:500;letter-spacing:-3px;line-height:1;margin-top:40px;filter:blur(.6px)}.loader-track{margin-top:100px;width:100%;height:16px;background:#202020;border-radius:20px;overflow:hidden}.loader-track i{display:block;width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+@keyframes loader-spin{to{transform:rotate(360deg)}}@keyframes page-arrive{from{opacity:.3;translate:0 22px}to{opacity:1;translate:0 0}}
+.project-preview{background:transparent;border-radius:12px;height:auto;overflow:visible;z-index:60}.project-preview img{width:100%;height:auto;max-height:220px;object-fit:contain;aspect-ratio:auto;border-radius:12px}.project-preview.pending-preview{width:260px}.project-preview.pending-preview img{width:260px;height:auto;max-height:none;object-fit:contain}
+.about-avatar,.identity img{background:#d9d9d9;object-fit:contain;border-radius:50%}
+.single-hero-art,.hero-artwork>.mobile-art:not(.art-board){box-shadow:0 80px 100px -30px #7aed9a45,0 170px 160px -40px #7aed9a45,0 280px 170px -60px #7aed9a22}
+.case-crm .hero-artwork::before{opacity:.38;top:55%;height:65%;filter:blur(100px)}
+.case-intro{position:relative;isolation:isolate}.case-intro:before{content:'';position:absolute;inset:0 0 auto 32%;height:450px;background:radial-gradient(ellipse at 52% 0,#7aed9a2e,transparent 70%);z-index:-1;pointer-events:none}
+.case-prompts .case-problem:before,.case-drone .case-problem:before{content:'';position:absolute;top:0;right:0;width:70%;height:230px;background:radial-gradient(ellipse at 50% 0,#7aed9a1c,transparent 72%);pointer-events:none}
+.case-intro .case-meta{display:flex;gap:16px;max-width:540px}.case-intro .case-meta>div{width:auto;transform:none;grid-column:auto;padding:15px 24px;margin:0}.case-intro .meta-0{order:0}.case-intro .meta-3{order:1}.case-intro .meta-1{order:2}.case-intro .meta-2{order:3}.case-intro .case-meta:after{content:'';order:1;flex-basis:100%;height:0;margin-top:-16px}.case-intro .case-meta dd{white-space:nowrap}
+@media(max-width:600px){
+ .loader-center{width:75%;max-width:400px}.loader-center>img{width:56px;height:56px}.loader-center>span{font-size:44px;letter-spacing:-2px;margin-top:24px}.loader-track{height:10px;margin-top:56px}
+ .intro-copy p::before{display:none!important}.mobile-flow-line{display:block;box-sizing:border-box;white-space:nowrap;width:100%;height:15px;line-height:15px}.mobile-flow-line[hidden]{display:none}.intro{padding-bottom:64px}.intro-copy p{overflow:visible}
+ .project,.project.pending{width:calc(100% + 24px);margin-left:-12px;padding-left:12px;padding-right:12px}.project.tapped{background:#0b0a0a;color:#f2f2f4}.project.tapped .project-type>span,.project.tapped .project-arrow,.project.tapped .project-status{background:#252525}.project.tapped .project-arrow img,.project.tapped .project-status img{filter:invert(1)}
+ .about>.about-avatar{display:none}.about .label{padding:0;font-size:0;min-height:32px;align-items:center}.mobile-about-name{display:flex;align-items:center;gap:8px;margin:0;font-size:12px}.mobile-about-name img{display:block;width:32px;height:32px;background:#d9d9d9;border-radius:50%;object-fit:contain}
+ .single-hero-art,.hero-artwork>.mobile-art:not(.art-board){box-shadow:0 40px 65px -15px #7aed9a55,0 110px 100px -20px #7aed9a40,0 190px 120px -35px #7aed9a20}.case-crm .hero-artwork::before{top:35%;height:110%;opacity:.4;filter:blur(45px)}.case-intro:before{left:0;height:320px;background:radial-gradient(ellipse at 50% 0,#7aed9a26,transparent 75%)}
+ .case-intro .case-meta{gap:8px;max-width:none}.case-intro .case-meta>div{padding:8px 12px;margin:0;flex:none}.case-intro .case-meta dt{font-size:16px}.case-intro .case-meta dd{font-size:20px;letter-spacing:-.5px;line-height:20px}.case-intro .case-meta:after{margin-top:-8px}
+ .case-prompts .problem-girl,.case-drone .problem-girl{display:none}
+ .fragments-scene{overflow:hidden;isolation:isolate;margin-left:-12px;margin-right:-12px;padding:0 12px}.fragment-girl,.case-drone .fragment-girl{top:0;width:170px;margin-left:-85px}.case-fragments{padding-bottom:40px}.fragments-art .art-item{transition:transform .18s ease-out}.fragments-art .art-crop{border-radius:6px}
+ .footer .footer-girl{top:450px;transform:none!important}.footer-top>p{z-index:5}.footer{isolation:isolate}
+}
+@media(max-width:360px){.case-intro .case-meta>div{padding:8px}.case-intro .case-meta dd{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.loader-center>img{animation:none}.site-loader,.loader-track i{transition:none}.site-revealing body>main,.site-revealing body>footer{animation:none}}
+
+.loader-center>span{font-weight:700;transform:scaleX(.8)}
+.case-crm .case-hero{z-index:2}.case-crm .case-intro{z-index:1}
+.case-intro .case-meta .meta-0{order:0;margin:0}.case-intro .case-meta .meta-3{order:1;margin:0}.case-intro .case-meta .meta-1{order:2;margin:0}.case-intro .case-meta .meta-2{order:3;margin:0}
+
+/* Hover refinement: keep controls in their normal appearance; only the row turns gray. */
+@media (hover:hover) and (pointer:fine){
+  .project.preview-hover,
+  .project:focus-visible{
+    background:#e8e8e8;
+    color:#0b0a0a;
+  }
+  .project.preview-hover .project-description,
+  .project:focus-visible .project-description{color:inherit}
+  .project.preview-hover .project-type>span,
+  .project.preview-hover .project-arrow,
+  .project.preview-hover .project-status,
+  .project:focus-visible .project-type>span,
+  .project:focus-visible .project-arrow,
+  .project:focus-visible .project-status{background:#e8e8e8}
+  .project.preview-hover .project-arrow img,
+  .project.preview-hover .project-status img,
+  .project.preview-hover .desktop-icon,
+  .project:focus-visible .project-arrow img,
+  .project:focus-visible .project-status img,
+  .project:focus-visible .desktop-icon{filter:none}
+}
+@media (max-width:600px){
+  .project.tapped{background:#e8e8e8;color:#0b0a0a}
+  .project.tapped .project-type>span,
+  .project.tapped .project-arrow,
+  .project.tapped .project-status{background:#e8e8e8}
+  .project.tapped .project-arrow img,
+  .project.tapped .project-status img{filter:none}
+  .project.tapped .folder>img:first-child{opacity:0}
+  .project.tapped .folder .chrome{opacity:1}
+}
+
+/* Hover refinement v5: also override pending rows and case-page project lists. */
+@media (hover:hover) and (pointer:fine){
+  .projects .project.preview-hover,
+  .projects .project.pending.preview-hover,
+  .case-page .projects .project.preview-hover,
+  .case-page .projects .project.pending.preview-hover,
+  .projects .project:focus-visible,
+  .projects .project.pending:focus-visible,
+  .case-page .projects .project:focus-visible,
+  .case-page .projects .project.pending:focus-visible{
+    background:#e8e8e8;
+    color:#0b0a0a;
+  }
+  .projects .project.preview-hover .project-description,
+  .projects .project.pending.preview-hover .project-description,
+  .case-page .projects .project.preview-hover .project-description,
+  .case-page .projects .project.pending.preview-hover .project-description,
+  .projects .project:focus-visible .project-description,
+  .case-page .projects .project:focus-visible .project-description{
+    color:inherit;
+  }
+  .projects .project.preview-hover .project-type>span,
+  .projects .project.preview-hover .project-arrow,
+  .projects .project.preview-hover .project-status,
+  .projects .project.pending.preview-hover .project-type>span,
+  .projects .project.pending.preview-hover .project-arrow,
+  .projects .project.pending.preview-hover .project-status,
+  .case-page .projects .project.preview-hover .project-type>span,
+  .case-page .projects .project.preview-hover .project-arrow,
+  .case-page .projects .project.preview-hover .project-status,
+  .case-page .projects .project.pending.preview-hover .project-type>span,
+  .case-page .projects .project.pending.preview-hover .project-arrow,
+  .case-page .projects .project.pending.preview-hover .project-status{
+    background:#e8e8e8;
+    color:#0b0a0a;
+  }
+  .projects .project.preview-hover .project-arrow img,
+  .projects .project.preview-hover .project-status img,
+  .projects .project.preview-hover .desktop-icon,
+  .projects .project.pending.preview-hover .project-arrow img,
+  .projects .project.pending.preview-hover .project-status img,
+  .case-page .projects .project.preview-hover .project-arrow img,
+  .case-page .projects .project.preview-hover .project-status img,
+  .case-page .projects .project.pending.preview-hover .project-arrow img,
+  .case-page .projects .project.pending.preview-hover .project-status img{
+    filter:none;
+  }
+  .projects .project.preview-hover .folder>img:first-child,
+  .projects .project.pending.preview-hover .folder>img:first-child,
+  .case-page .projects .project.preview-hover .folder>img:first-child,
+  .case-page .projects .project.pending.preview-hover .folder>img:first-child{
+    opacity:0;
+  }
+  .projects .project.preview-hover .folder .chrome,
+  .projects .project.pending.preview-hover .folder .chrome,
+  .case-page .projects .project.preview-hover .folder .chrome,
+  .case-page .projects .project.pending.preview-hover .folder .chrome{
+    opacity:1;
+  }
+}
+@media (max-width:600px){
+  .projects .project.tapped,
+  .projects .project.pending.tapped,
+  .case-page .projects .project.tapped,
+  .case-page .projects .project.pending.tapped{
+    background:#e8e8e8;
+    color:#0b0a0a;
+  }
+  .projects .project.tapped .project-type>span,
+  .projects .project.tapped .project-arrow,
+  .projects .project.tapped .project-status,
+  .projects .project.pending.tapped .project-type>span,
+  .projects .project.pending.tapped .project-arrow,
+  .projects .project.pending.tapped .project-status,
+  .case-page .projects .project.tapped .project-type>span,
+  .case-page .projects .project.tapped .project-arrow,
+  .case-page .projects .project.tapped .project-status{
+    background:#e8e8e8;
+    color:#0b0a0a;
+  }
+  .projects .project.tapped .project-arrow img,
+  .projects .project.tapped .project-status img,
+  .projects .project.pending.tapped .project-arrow img,
+  .projects .project.pending.tapped .project-status img,
+  .case-page .projects .project.tapped .project-arrow img,
+  .case-page .projects .project.tapped .project-status img{
+    filter:none;
+  }
+}
+
+/* v7 — custom cursor size 30px; preserve all existing cursor behavior */
+@media (hover:hover) and (pointer:fine) {
+  .cursor {
+    width: 30px !important;
+    height: 30px !important;
+    left: 5px !important;
+    top: 5px !important;
+  }
+  .cursor img {
+    width: 18px !important;
+    height: auto !important;
+  }
+}
+
+/* v10 — Fragments interface gallery: one shared behavior for all case pages */
+@media (hover:hover) and (pointer:fine) and (min-width:601px){
+  .case-fragments .desktop-art.fragments-art .art-item{cursor:pointer}
+  .case-fragments .desktop-art.fragments-art .art-crop{
+    box-shadow:inset 0 0 0 0 #7aed9a;
+    transition:box-shadow .18s ease;
+  }
+  .case-fragments .desktop-art.fragments-art .art-item:hover .art-crop,
+  .case-fragments .desktop-art.fragments-art .art-item:focus-visible .art-crop{
+    box-shadow:inset 0 0 0 2px #7aed9a;
+  }
+}
+
+.fragment-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:10050;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 24px 74px;
+  background:rgba(11,10,10,.84);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s ease,visibility .2s ease;
+  overscroll-behavior:contain;
+  touch-action:none;
+}
+.fragment-lightbox.is-open{opacity:1;visibility:visible}
+.fragment-lightbox__stage{
+  width:100%;
+  height:100%;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+.fragment-lightbox__image{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:min(92vw,1600px);
+  max-height:calc(100dvh - 118px);
+  object-fit:contain;
+  border-radius:8px;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.fragment-lightbox__close{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:3;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(242,242,244,.12);
+  color:#fff;
+  font-size:26px;
+  line-height:1;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.fragment-lightbox__pagination{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  z-index:3;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  max-width:calc(100vw - 48px);
+  padding:8px 10px;
+  border-radius:999px;
+  background:rgba(242,242,244,.12);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.fragment-lightbox__dot{
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.34);
+  cursor:pointer;
+  transition:width .18s ease,background .18s ease;
+}
+.fragment-lightbox__dot.is-active{width:22px;border-radius:99px;background:#7aed9a}
+.fragment-lightbox__count{
+  color:#fff;
+  font-size:12px;
+  line-height:16px;
+  white-space:nowrap;
+  margin-left:4px;
+}
+body.fragment-lightbox-open{overflow:hidden!important}
+body.custom-cursor.fragment-lightbox-open,
+body.custom-cursor.fragment-lightbox-open a,
+body.custom-cursor.fragment-lightbox-open button,
+body.custom-cursor.fragment-lightbox-open .case-fragments .art-item{cursor:auto!important}
+body.fragment-lightbox-open .cursor{display:none!important}
+.fragment-lightbox button{cursor:pointer!important}
+
+@media(max-width:600px){
+  .case-fragments .fragment-girl{display:none!important}
+  .case-fragments .fragments-scene{
+    overflow:visible;
+    margin-left:0;
+    margin-right:0;
+    padding:0;
+  }
+  .case-fragments .mobile-art.fragments-art{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    margin-top:24px;
+  }
+  .case-fragments .mobile-art.fragments-art .art-item{
+    position:relative!important;
+    inset:auto!important;
+    left:auto!important;
+    top:auto!important;
+    width:100%!important;
+    height:168px!important;
+    margin:0!important;
+    transform:none!important;
+    --avoid-x:0px!important;
+    --avoid-y:0px!important;
+    --avoid-scale:1!important;
+    --rotation:0deg!important;
+    cursor:pointer;
+  }
+  .case-fragments .mobile-art.fragments-art .art-crop{
+    width:100%!important;
+    height:100%!important;
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .case-fragments .mobile-art.fragments-art .art-crop img{
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    object-fit:cover!important;
+    object-position:center top;
+  }
+  .fragment-lightbox{
+    padding:16px 12px 66px;
+    background:rgba(11,10,10,.9);
+  }
+  .fragment-lightbox__image{
+    max-width:calc(100vw - 24px);
+    max-height:calc(100dvh - 98px);
+    border-radius:6px;
+  }
+  .fragment-lightbox__close{top:12px;right:12px;width:40px;height:40px;font-size:24px}
+  .fragment-lightbox__pagination{bottom:14px;max-width:calc(100vw - 24px);gap:7px;padding:7px 9px}
+  .fragment-lightbox__dot{width:6px;height:6px}
+  .fragment-lightbox__dot.is-active{width:18px}
+}
+
+/* v10.1 — make the desktop hover border unmissable above the image itself. */
+@media (hover:hover) and (pointer:fine) and (min-width:601px){
+  .case-fragments .desktop-art.fragments-art .art-crop::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:5;
+    border:2px solid transparent;
+    border-radius:inherit;
+    pointer-events:none;
+    transition:border-color .18s ease;
+  }
+  .case-fragments .desktop-art.fragments-art .art-item:hover .art-crop::after,
+  .case-fragments .desktop-art.fragments-art .art-item:focus-visible .art-crop::after{border-color:#7aed9a}
+}
+.fragment-lightbox__dots{display:flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:600px){.fragment-lightbox__dots{gap:7px}}
+
+
+/* v11 — desktop-only previous/next arrows in the fragments lightbox. */
+@media (min-width:601px){
+  .fragment-lightbox__arrow{
+    position:fixed;
+    top:50%;
+    z-index:4;
+    transform:translateY(-50%);
+    width:56px;
+    height:56px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:12px;
+    background:rgba(242,242,244,.08);
+    color:#fff;
+    font:400 26px/1 Inter,Arial,sans-serif;
+    cursor:pointer!important;
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .fragment-lightbox__arrow:hover,
+  .fragment-lightbox__arrow:focus-visible{
+    background:rgba(242,242,244,.16);
+    border-color:#7AED9A;
+    outline:none;
+  }
+  .fragment-lightbox__arrow:active{transform:translateY(-50%) scale(.96)}
+  .fragment-lightbox__arrow--prev{left:32px}
+  .fragment-lightbox__arrow--next{right:32px}
+}
+@media (max-width:600px){.fragment-lightbox__arrow{display:none!important}}
+
+/* v12 — guarantee desktop gallery arrows across every case page. */
+@media (min-width:601px){
+  .fragment-lightbox.is-open .fragment-lightbox__arrow{
+    display:grid!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+}

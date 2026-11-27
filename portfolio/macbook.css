@@ -1,0 +1,31 @@
+/* The canvas is transparent; the model bridges the existing dark/light boundary. */
+.case-problem:has(.macbook-viewport){overflow:visible;padding-bottom:0;z-index:3}
+.case-problem .laptop-stage:has(.macbook-viewport){aspect-ratio:auto;min-height:0;height:260svh;margin:32px -24px 0;isolation:isolate;z-index:5}
+.macbook-viewport{height:100svh;position:sticky;top:0;width:100%;pointer-events:none}
+.macbook-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.macbook-ready .macbook-canvas{opacity:1}
+.macbook-viewport .laptop-wordmark{top:auto;bottom:12%;left:2.075%;width:96%;z-index:0}
+.macbook-viewport .laptop-poster{position:absolute;left:12%;bottom:-12px;width:76%;height:auto;transition:opacity .3s ease}
+.laptop-stage:not([data-renderer="fallback"]) .laptop-poster{opacity:0;visibility:hidden}
+.laptop-stage[data-renderer="fallback"] .laptop-poster{opacity:1;visibility:visible}
+@media(max-width:600px){
+ .case-problem .laptop-stage:has(.macbook-viewport){height:calc(clamp(280px,90vw,420px) + 180px);margin:0 -12px 0}
+ .macbook-viewport{height:clamp(280px,90vw,420px);top:72px}
+ .case-problem .problem-girl{display:none!important}
+ .macbook-viewport .laptop-poster{left:2%;width:96%}
+ .macbook-viewport .laptop-wordmark{bottom:16%;filter:blur(1.2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .case-problem .laptop-stage:has(.macbook-viewport){height:80svh}
+ .macbook-viewport{position:relative;height:80svh}
+ .macbook-canvas,.macbook-viewport .laptop-poster{transition:none}
+}
+/* WebGL failure keeps the readable static case instead of an empty scroll sequence. */
+.case-problem .laptop-stage[data-renderer="fallback"]{height:clamp(420px,65vw,850px)}
+.laptop-stage[data-renderer="fallback"] .macbook-viewport{height:100%;position:relative}
+.macbook-viewport .laptop-poster{position:absolute!important;margin:0}
+.laptop-stage[data-renderer="fallback"] .macbook-viewport{top:0}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){
+ .case-problem .laptop-stage:has(.macbook-viewport),.macbook-viewport{height:clamp(280px,90vw,420px)}
+ .macbook-viewport{top:0}
+}

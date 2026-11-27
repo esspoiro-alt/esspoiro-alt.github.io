@@ -1,0 +1,187 @@
+
+.case-sofa{background:#f2f2f4;color:#0b0a0a}
+.case-sofa .sofa-case-hero{min-height:100svh;position:relative;background:#0c120c;overflow:hidden}
+.sofa-hero-wrap,.sofa-hero{position:absolute;inset:0;width:100%;height:100%}
+.sofa-hero{overflow:hidden;touch-action:pan-y pinch-zoom;background:#101910}
+.sofa-hero>img,.sofa-hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sofa-hero>img{object-fit:cover;object-position:51% 50%;opacity:0}
+.sofa-hero:not([data-playing])>img{opacity:1}
+.sofa-hero canvas{visibility:hidden}.sofa-hero[data-playing] canvas{visibility:visible}
+.sofa-hero-overlay{position:absolute;inset:0;z-index:6;padding:clamp(92px,9vw,140px) clamp(28px,5vw,86px) clamp(28px,5vw,70px);pointer-events:none}
+.sofa-hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.sofa-hero-badges .badge{background:rgba(73,63,48,.56);color:#fff;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.sofa-hero-copy{max-width:560px}.sofa-hero-copy h1{font-size:clamp(40px,4.1vw,76px);line-height:.96;letter-spacing:-.04em;margin:0 0 18px;color:#fff}.sofa-hero-copy p{max-width:44ch;font-size:clamp(15px,1.15vw,20px);line-height:1.42;color:rgba(255,255,255,.96);margin:0 0 28px}.sofa-contact{pointer-events:auto;border-color:rgba(255,255,255,.75);color:#fff;background:rgba(17,17,17,.18);backdrop-filter:blur(8px)}.sofa-contact img{filter:brightness(0) invert(1)}
+.sofa-product-note{position:absolute;left:66%;top:44%;display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:14px;background:rgba(66,61,38,.6);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.24)}.sofa-product-note strong,.sofa-product-note span{display:block}.sofa-product-note strong{font-size:18px}.sofa-product-note span{margin-top:4px;font-size:15px}.sofa-product-dot{width:20px;height:20px;border-radius:50%;background:#fff2be;box-shadow:0 0 0 7px rgba(255,255,255,.12)}
+.gyro-button{position:absolute;left:20px;bottom:20px;z-index:9;padding:10px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#172017;font:inherit;font-weight:600}
+.case-sofa #problem{padding-top:72px}.case-sofa #problem .problem-card p{font-size:clamp(16px,1.35vw,22px);line-height:1.35}.case-sofa #problem .problem-card p+p{margin-top:22px}.case-sofa #problem .problem-card strong{font-weight:500}.case-sofa #problem .solution-card .solution p{font-size:clamp(15px,1.15vw,19px);line-height:1.38}
+@media(max-width:760px){.case-sofa .sofa-case-hero{min-height:100svh}.sofa-hero-overlay{padding:110px 22px 30px}.sofa-hero-badges{margin-top:24px}.sofa-hero-copy{max-width:100%;margin-top:26px}.sofa-hero-copy h1{font-size:44px;max-width:11ch}.sofa-hero-copy p{font-size:16px;max-width:31ch}.sofa-product-note{left:auto;right:18px;top:auto;bottom:24%;padding:12px 14px;max-width:240px}.sofa-product-note strong{font-size:15px}.sofa-product-note span{font-size:13px}.sofa-hero>img{object-position:54% 50%}}
+
+/* v3 — through-sections must match the Astrakhan case */
+.case-sofa .contact,.case-sofa .projects{background:#f2f2f4;color:#0b0a0a}
+.case-sofa .contact .badge,.case-sofa .projects .badge,.case-sofa .projects .project-type>span,.case-sofa .projects .project-arrow,.case-sofa .projects .project-status,.case-sofa .projects .more{background:#e8e8e8;color:#0b0a0a}
+.case-sofa .contact-icon{border-color:#0b0a0a}
+.case-sofa .contact-icon:hover{background:#0b0a0a}
+
+/* v4 — mobile layout follows the supplied Figma/PDF composition */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+@media(max-width:760px){
+  .case-sofa .header{height:86px;padding:0 22px;mix-blend-mode:normal}
+  .case-sofa .header nav{display:none}
+  .case-sofa .header .write{display:block;color:#fff;font-size:18px}
+  .case-sofa .header .home img,.case-sofa .header .menu-toggle img{filter:none}
+
+  .case-sofa .sofa-case-hero{height:100svh;min-height:720px;background:#101910;overflow:hidden}
+  .case-sofa .sofa-hero-wrap,.case-sofa .sofa-hero{height:100%;min-height:100%;inset:0}
+  .case-sofa .sofa-hero{width:100%;touch-action:pan-y pinch-zoom}
+  .case-sofa .sofa-hero>img{object-fit:cover;object-position:54% 46%}
+  .case-sofa .sofa-hero-overlay{display:flex;flex-direction:column;justify-content:flex-start;padding:108px 22px 28px;pointer-events:none}
+  .case-sofa .sofa-hero-badges{order:1;margin:0 0 26px;gap:8px}
+  .case-sofa .sofa-hero-badges .badge{min-height:0;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1;background:rgba(85,70,55,.55);backdrop-filter:blur(10px)}
+  .case-sofa .sofa-hero-badges .badge img{width:13px;height:13px}
+  .case-sofa .sofa-hero-copy{order:2;margin:0;max-width:100%}
+  .case-sofa .sofa-hero-copy h1{font-size:clamp(42px,12.5vw,58px);line-height:.96;letter-spacing:-.045em;max-width:9.8ch;margin:0 0 20px}
+  .case-sofa .sofa-hero-copy p{font-size:16px;line-height:1.38;max-width:31ch;margin:0 0 24px;color:#fff}
+  .case-sofa .sofa-contact{width:100%;min-height:54px;justify-content:center;border:1.5px solid rgba(255,255,255,.9);background:rgba(8,8,8,.13);backdrop-filter:blur(8px);font-size:17px}
+  .case-sofa .sofa-contact img{width:17px;height:17px}
+  .case-sofa .sofa-product-note{order:3;left:auto;right:18px;top:auto;bottom:20px;max-width:235px;padding:11px 13px;border-radius:12px;gap:12px;background:rgba(67,60,39,.62);backdrop-filter:blur(11px)}
+  .case-sofa .sofa-product-note strong{font-size:14px;line-height:1.15}
+  .case-sofa .sofa-product-note span{font-size:12px;margin-top:3px}
+  .case-sofa .sofa-product-dot{width:16px;height:16px;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+
+  .case-sofa #problem{padding:36px 22px 0;background:#0b0a0a;color:#fff;overflow:hidden}
+  .case-sofa #problem .section-top{margin-bottom:30px;align-items:center}
+  .case-sofa #problem .section-top .label,.case-sofa #problem .section-top .badge{color:#fff}
+  .case-sofa #problem h2{font-size:42px;line-height:1;margin:0 0 26px;color:#fff}
+  .case-sofa #problem .problem-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0;position:relative;z-index:2}
+  .case-sofa #problem .problem-card,.case-sofa #problem .solution-card{width:100%;min-height:0;padding:20px;border-radius:12px}
+  .case-sofa #problem .problem-card{background:#0b0a0a;border:1px solid rgba(255,255,255,.18)}
+  .case-sofa #problem .solution-card{background:#1d1d1d;border:0}
+  .case-sofa #problem .problem-label{margin-bottom:20px}
+  .case-sofa #problem .problem-card p{font-size:16px;line-height:1.34;margin:0;color:#fff}
+  .case-sofa #problem .problem-card p+p{margin-top:20px;color:rgba(255,255,255,.94)}
+  .case-sofa #problem .problem-card strong{font-weight:500}
+  .case-sofa #problem .solution-card .solution{padding:0;margin:0 0 23px;border:0}
+  .case-sofa #problem .solution-card .solution:last-child{margin-bottom:0}
+  .case-sofa #problem .solution-card .solution small{display:block;margin-bottom:9px;color:rgba(255,255,255,.48)}
+  .case-sofa #problem .solution-card .solution p{font-size:16px;line-height:1.35;color:#fff}
+  .case-sofa #problem .problem-girl{display:none!important}
+
+  /* MacBook mobile scroll = same geometry as the working Astrakhan case. */
+  .case-sofa #problem .laptop-stage:has(.macbook-viewport){height:340svh;margin:64px -12px 0;position:relative}
+  .case-sofa #problem .laptop-wordmark{filter:none!important;opacity:.72}
+  .case-sofa #problem .laptop-poster{border-radius:0}
+
+  .case-sofa .contact{padding-top:58px}
+  .case-sofa .contact h2{font-size:42px;line-height:1.02;letter-spacing:-.035em}
+  .case-sofa .projects h2{font-size:42px;line-height:1.02}
+}
+
+@media(max-width:420px){
+  .case-sofa .sofa-case-hero{min-height:680px}
+  .case-sofa .sofa-hero-overlay{padding-left:20px;padding-right:20px}
+  .case-sofa .sofa-hero-copy h1{font-size:45px}
+  .case-sofa .sofa-hero-copy p{font-size:15.5px}
+  .case-sofa #problem{padding-left:20px;padding-right:20px}
+}
+
+/* v5 — mobile problem stack + explicit iOS motion permission */
+.tilt-permission{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:0 18px 24px;pointer-events:none}
+.tilt-permission[hidden]{display:none!important}
+.tilt-permission-card{width:min(100%,420px);padding:16px;border:1px solid rgba(255,255,255,.22);border-radius:18px;background:rgba(10,13,9,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.28);pointer-events:auto}
+.tilt-permission-card strong{display:block;font-size:18px;line-height:1.15;margin-bottom:6px}
+.tilt-permission-card span{display:block;font-size:13px;line-height:1.35;color:rgba(255,255,255,.78);margin-bottom:12px}
+.tilt-permission-card button{width:100%;min-height:44px;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-weight:600}
+@media(min-width:761px){.tilt-permission{display:none!important}}
+@media(max-width:760px){
+  .case-sofa #problem .problem-grid{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:14px!important;width:100%!important;align-items:stretch!important}
+  .case-sofa #problem .problem-card,.case-sofa #problem .solution-card{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;grid-column:auto!important;grid-row:auto!important;position:relative!important;inset:auto!important;transform:none!important}
+  .case-sofa #problem .solution-card{margin-top:0!important}
+}
+
+/* v6 — restore Astrakhan MacBook mobile mechanics */
+.case-sofa .macbook-canvas{background:transparent!important}
+.case-sofa .macbook-viewport{background:transparent!important;overflow:hidden}
+@media(max-width:600px){
+  .case-sofa #problem .laptop-stage:has(.macbook-viewport){height:340svh;margin-top:64px}
+}
+
+
+/* v7 — exact mobile MacBook behavior from the current Astrakhan project + hero cleanup */
+@media(max-width:600px){
+  /* Important: sticky MacBook cannot work inside an overflow-clipped ancestor. */
+  .case-sofa #problem{overflow:visible!important}
+  .case-sofa #problem .laptop-stage:has(.macbook-viewport){
+    height:300svh!important;
+    margin:32px -12px 0!important;
+    position:relative!important;
+    scroll-margin-top:80px;
+  }
+  .case-sofa #problem .macbook-viewport{
+    height:clamp(360px,54svh,560px)!important;
+    top:48px!important;
+    position:sticky!important;
+    overflow:hidden!important;
+    background:transparent!important;
+  }
+  .case-sofa #problem .macbook-canvas{background:transparent!important}
+
+  /* Mobile hero follows the supplied reference: no price label, no frosted CTA. */
+  .case-sofa .sofa-product-note{display:none!important}
+  .case-sofa .sofa-hero-overlay{
+    padding:104px 22px 26px!important;
+    display:block!important;
+  }
+  .case-sofa .sofa-hero-badges{
+    margin:0 0 28px!important;
+    gap:7px!important;
+  }
+  .case-sofa .sofa-hero-badges .badge{
+    padding:9px 11px!important;
+    border-radius:9px!important;
+    font-size:13px!important;
+    line-height:1!important;
+    background:rgba(86,74,59,.40)!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .case-sofa .sofa-hero-copy{max-width:none!important;margin:0!important}
+  .case-sofa .sofa-hero-copy h1{
+    max-width:none!important;
+    width:100%!important;
+    font-size:clamp(36px,10.2vw,43px)!important;
+    line-height:.98!important;
+    letter-spacing:-.045em!important;
+    margin:0 0 22px!important;
+    text-wrap:balance;
+  }
+  .case-sofa .sofa-hero-copy p{
+    max-width:none!important;
+    width:100%!important;
+    font-size:17px!important;
+    line-height:1.28!important;
+    margin:0!important;
+    text-wrap:pretty;
+  }
+  .case-sofa .sofa-contact{
+    position:absolute!important;
+    left:22px!important;
+    right:22px!important;
+    bottom:26px!important;
+    width:auto!important;
+    min-height:58px!important;
+    margin:0!important;
+    justify-content:center!important;
+    border:1.5px solid rgba(255,255,255,.94)!important;
+    background:transparent!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    box-shadow:none!important;
+    font-size:17px!important;
+  }
+}
+@media(max-width:380px){
+  .case-sofa .sofa-hero-overlay{padding-left:18px!important;padding-right:18px!important}
+  .case-sofa .sofa-contact{left:18px!important;right:18px!important}
+  .case-sofa .sofa-hero-copy h1{font-size:36px!important}
+  .case-sofa .sofa-hero-copy p{font-size:16px!important;line-height:1.27!important}
+}

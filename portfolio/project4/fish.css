@@ -1,0 +1,58 @@
+/* Project 4 only. Shared case layout/header/cursor/problem/footer remain untouched. */
+.case-fish{background:#f2f2f4}
+.case-fish .fish-hero{position:relative;height:100svh;min-height:720px;overflow:hidden;color:#f2f2f4;background:#111;isolation:isolate}
+.case-fish .fish-hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;background:#111}
+.case-fish .fish-hero-poster{position:absolute;inset:0;background:url('/portfolio/assets/fish/city.webp') center/cover no-repeat;transform:scale(1.015)}
+.case-fish .fish-hero iframe{position:absolute;left:50%;top:50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);transform:translate(-50%,-50%) scale(1.01);border:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.case-fish .fish-hero.video-ready iframe{opacity:1}
+.case-fish .fish-hero:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.38);z-index:1;pointer-events:none}
+.case-fish .fish-hero-content{position:absolute;z-index:2;left:4.55%;top:22.5%;width:min(500px,42vw)}
+.case-fish .fish-hero-content .badges{justify-content:flex-start;gap:8px}
+.case-fish .fish-hero-content .badge{background:rgba(242,242,244,.18);color:#f2f2f4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 10px;border-radius:7px;font-size:16px;line-height:20px;gap:6px}
+.case-fish .fish-hero-content .badge img{width:18px;height:18px}
+.case-fish .fish-hero h1{font-size:48px;line-height:1;letter-spacing:-1.5px;font-weight:400;margin:28px 0 20px}
+.case-fish .fish-hero-content>p{font-size:18px;line-height:20px;max-width:455px}
+.case-fish .fish-hero-contact{margin-top:46px;border:1px solid rgba(255,255,255,.9);background:transparent;color:#f2f2f4;display:inline-flex;min-height:48px;padding:12px 18px;align-items:center;gap:5px}
+.case-fish .fish-hero-contact img{filter:brightness(0) invert(1)}
+/* Preserve the exact working Problem/Solution block, only extend its existing MacBook scene. */
+.case-fish .case-problem .laptop-stage:has(.macbook-viewport){height:520svh}
+.case-fish .case-problem .laptop-stage{scroll-margin-top:80px}
+.case-fish .macbook-viewport{overflow:hidden}
+@media(min-width:1501px){.case-fish .fish-hero-content{left:4.45%;top:23%}}
+@media(max-width:1000px){
+ .case-fish .fish-hero-content{left:24px;top:22%;width:min(520px,70vw)}
+ .case-fish .fish-hero h1{font-size:42px}
+}
+@media(max-width:600px){
+ .case-fish .fish-hero{min-height:700px;height:100svh}
+ .case-fish .fish-hero iframe{width:max(100vw,177.78svh);height:max(56.25vw,100svh)}
+ .case-fish .fish-hero-content{left:12px;right:12px;top:20%;width:auto}
+ .case-fish .fish-hero h1{font-size:32px;line-height:32px;margin:24px 0 18px;letter-spacing:-1px}
+ .case-fish .fish-hero-content>p{font-size:16px;line-height:18px;max-width:330px}
+ .case-fish .fish-hero-contact{width:100%;justify-content:center;margin-top:36px}
+ .case-fish .case-problem .laptop-stage:has(.macbook-viewport){height:340svh;margin-top:64px}
+}
+@media(prefers-reduced-motion:reduce){
+ .case-fish .case-problem .laptop-stage:has(.macbook-viewport){height:80svh}
+}
+
+/* v3: keep WebGL canvas transparent so the wordmark/background remains visible under the MacBook. */
+.case-fish .macbook-canvas{background:transparent!important}
+.case-fish .macbook-viewport{background:transparent!important}
+
+/* v4: the MacBook display uses a long static page image; only the visible 16:10 slice is drawn,
+   so scroll-scrubbing stays crisp and smooth without video seeking. */
+
+/* v6 mobile polishing */
+@media(max-width:600px){
+ .case-fish .fish-hero-poster{background-position:82% center}
+ .case-fish .fish-hero iframe{left:30%}
+ .case-fish .fish-hero-contact img{filter:brightness(0) invert(1)}
+ .case-fish .case-problem .laptop-stage:has(.macbook-viewport){height:300svh;margin-top:32px}
+ .case-fish .macbook-viewport{height:clamp(360px,54svh,560px);top:48px}
+}
+
+/* v7 Safari wordmark artifact fix */
+@media(max-width:600px){
+ .case-fish .macbook-viewport .laptop-wordmark{filter:none!important}
+}
